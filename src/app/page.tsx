@@ -50,7 +50,7 @@ export const metadata = staticPageMetadata("/", { ogImage: V16_OG_IMAGE.url, ogI
 const FAQ: QA[] = [
   {
     q: "How does Rise Mission stop me from snoozing?",
-    a: "When the alarm rings you complete a short wake-up challenge, such as push-ups counted by your camera, a walk, scanning a QR code in another room, math, or saying an affirmation out loud. Finishing it takes a working brain or your feet on the floor, so you can't switch it off half-asleep the way you would a normal alarm.",
+    a: "When the alarm rings you complete a short wake-up challenge, such as push-ups counted by your camera, a walk, scanning a QR code in another room, math, or saying an affirmation out loud. You can still tap Stop on the Lock Screen, but only finishing a challenge counts toward your streak.",
   },
   { q: "Can I just turn it off?", a: FACTS.systemStop },
   { q: "Is there a snooze button?", a: FACTS.snooze },
@@ -138,12 +138,12 @@ export default function HomePage() {
         <div className="container-rm grid items-center gap-6 pb-10 pt-8 md:pt-12 lg:pt-6 lg:grid-cols-[1.02fr_1fr] lg:gap-8 lg:pb-16">
           <div className="fade-up-group text-center lg:text-left">
             <Link
-              href="#whats-new"
+              href="/whats-new"
               className="fade-up inline-flex items-center gap-2 rounded-full border border-white/80 bg-card/80 py-1 pl-1 pr-3 text-[0.82rem] font-semibold text-ink-2 shadow-[0_1px_2px_rgb(20_23_28/0.06)] backdrop-blur transition-colors duration-150 hover:border-ink/20 dark:border-line"
             >
-              <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-[0.72rem] font-extrabold text-accent-ink">New in {LIVE_VERSION}</span>
+              <span className="whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-[0.72rem] font-extrabold text-accent-ink">Version {LIVE_VERSION}</span>
               <span className="whitespace-nowrap">
-                Levels, badges<span className="hidden sm:inline"> &amp; a Focus tab</span>
+                What changed<span className="hidden sm:inline"> in this update</span>
               </span>
               <ArrowRight aria-hidden className="h-3.5 w-3.5 text-muted" />
             </Link>
@@ -329,7 +329,7 @@ export default function HomePage() {
 
       {/* NEW IN 1.6 */}
       <Section id="whats-new">
-        <SectionHeader eyebrow={`New in ${LIVE_VERSION}`} title="The biggest update yet." lead="A fresh look and new reasons to win every morning." />
+        <SectionHeader eyebrow="After the alarm" title="Build a morning streak." lead="Earn XP, unlock badges and follow a short routine after your challenge." />
         <Reveal stagger className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {/* Bento: Levels is the big tile, Rise Challenge the wide one, then two tinted tiles. */}
           <div className="rm-grad lift group relative flex min-h-[240px] flex-col justify-between p-6 sm:col-span-2 lg:row-span-2 lg:min-h-[420px] lg:p-8" style={{ "--top": LEAD_HUES[0][0], "--deep": LEAD_HUES[0][1] } as CSSProperties}>
@@ -478,7 +478,7 @@ export default function HomePage() {
       <section id="screens" className="scroll-mt-16 overflow-hidden border-y border-line/70 bg-paper-2/60 py-20 md:py-28">
         <div className="container-rm">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeader eyebrow={`Rise Mission ${LIVE_VERSION}`} title="Every screen, redesigned." />
+            <SectionHeader eyebrow="Inside Rise Mission" title="From alarm to morning routine." />
             <Link href="/gallery" className="inline-flex min-h-11 items-center gap-1.5 font-bold text-ink hover:text-accent">
               Screenshots &amp; videos <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>

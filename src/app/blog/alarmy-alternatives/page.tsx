@@ -141,7 +141,8 @@ export default function Page() {
       <p>
         Want a head-to-head? Read <Link href="/blog/rise-mission-vs-alarmy">Rise Mission vs Alarmy</Link>, or see the wider{" "}
         <Link href="/blog/best-alarm-apps-for-heavy-sleepers">best alarm apps for heavy sleepers</Link> guide, which also covers
-        sleep trackers and loud alarms.
+        sleep trackers and loud alarms. If you use a smart wake-up window, compare{" "}
+        <Link href="/blog/sleep-cycle-alternatives">Sleep Cycle alternatives for iPhone</Link> before switching to a task.
       </p>
 
       <Limits>

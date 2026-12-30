@@ -67,14 +67,14 @@ export default function GalleryPage() {
         <div className="container-rm pb-10 pt-8 text-center md:pt-12">
           <Breadcrumbs path="/gallery" bare className="mb-5 [&_ol]:justify-center" />
           <HeroIcon name="3d-camera" center />
-          <p className="t-eyebrow justify-center">{`Gallery · Version ${LIVE_VERSION}`}</p>
+          <p className="t-eyebrow justify-center">Gallery · Recorded in version 1.6</p>
           <h1 className="t-h1 mx-auto mt-3 max-w-3xl">Rise Mission screenshots &amp; videos</h1>
           <p className="t-lead mx-auto mt-4 max-w-2xl">
             See exactly what happens when the alarm rings: the ringing screen, the {CHALLENGES.length} wake-up challenges, camera-counted
             push-ups, and the levels and streak that keep you going in version {LIVE_VERSION}.
           </p>
           <EntityAnswer className="mx-auto mt-8 max-w-2xl" />
-          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2" aria-label={`New in ${LIVE_VERSION}`}>
+          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2" aria-label="Featured in the gallery">
             {V16_FEATURES.slice(0, 4).map((f) => (
               <li key={f.id}>
                 <Link
@@ -194,7 +194,7 @@ export default function GalleryPage() {
         <div className="max-w-2xl">
           <h2 id="screenshots" className="t-h2">Screenshots</h2>
           <p className="t-lead mt-3">
-            The App Store screenshots for version {LIVE_VERSION}. Tap any image to open it full size, or read{" "}
+            The App Store screenshots from version 1.6. Tap any image to open it full size, or read{" "}
             <Link href="/whats-new" className="font-semibold text-accent hover:underline">what&apos;s new in {LIVE_VERSION}</Link>.
           </p>
         </div>
@@ -230,7 +230,7 @@ export default function GalleryPage() {
           <p className="mt-2 text-ink-2">
             Writers, reviewers and bloggers may use these screenshots, videos and the app icon to write about Rise Mission, with
             credit to &quot;Rise Mission&quot; and a link to risemission.app. Please don&apos;t edit them in a way that changes what
-            the app does. For other uses, email us from the <Link href="/about" className="font-semibold text-accent underline underline-offset-4">about page</Link>.
+            the app does. See our <Link href="/licenses" className="font-semibold text-accent underline underline-offset-4">icon licenses and credits</Link>. For other uses, email us from the <Link href="/about" className="font-semibold text-accent underline underline-offset-4">about page</Link>.
           </p>
         </div>
       </section>

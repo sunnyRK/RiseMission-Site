@@ -3,6 +3,7 @@ import {
   APP_NAME_FULL,
   APP_STORE_URL,
   AUTHOR,
+  CONTACT_EMAIL,
   INSTAGRAM_URL,
   LIVE_VERSION,
   MIN_IOS,
@@ -62,7 +63,10 @@ export function pageMetadata(input: PageMetaInput): Metadata {
     alternates: {
       canonical: input.path,
       // Markdown twin for AI agents (served by src/app/md, see src/proxy.ts).
-      types: { "text/markdown": input.path === "/" ? "/md" : `/md${input.path}` },
+      types: {
+        "text/markdown": input.path === "/" ? "/md" : `/md${input.path}`,
+        "application/rss+xml": [{ url: "/blog/feed.xml", title: "Rise Mission Blog" }],
+      },
     },
     robots: input.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
@@ -122,7 +126,8 @@ export function organizationLd() {
     url: SITE_URL,
     logo: abs("/assets/rise-mission-app-icon.png"),
     description: ENTITY_DESCRIPTION,
-    founder: { "@id": authorId },
+    founder: { "@id": authorId, "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, url: abs("/support") },
     sameAs: [INSTAGRAM_URL, APP_STORE_URL],
   };
 }
@@ -140,8 +145,7 @@ export function personLd() {
 }
 
 /**
- * The app itself. Offer price "0" is the true download price; the description
- * states Pro is required, so the structured data is not misleading.
+ * The app itself. Explain the Pro requirement without listing storefront prices.
  */
 export function mobileApplicationLd(description: string, opts: { releaseNotesUrl?: string } = {}) {
   const live = RELEASES[0];

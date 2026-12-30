@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { Delete, Footprints, Mic, QrCode, RotateCcw, X } from "lucide-react";
 import { Icon3D, type Icon3DName } from "@/components/site/icon-3d";
 import { appStoreHref } from "@/components/site/app-store-button";
-import { CHALLENGES } from "@/lib/site";
+import { CHALLENGES, PRICING_COPY } from "@/lib/site";
 import { CHALLENGE_STYLE } from "./data";
 
 /**
@@ -477,7 +477,7 @@ function Win({ slug, color, onAgain }: { slug: string; color: string; onAgain: (
       </div>
       <Icon3D name="3d-sun" size={96} className="mx-auto" />
       <p className="mt-3 text-[1.6rem] font-extrabold tracking-tight">You&apos;re awake!</p>
-      <p className="mt-1 text-ink-2">That&apos;s the feeling. Tomorrow, the alarm only stops when you do this.</p>
+      <p className="mt-1 text-ink-2">Complete a challenge in the app to earn streak credit. {PRICING_COPY.short}.</p>
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
         <a href={appStoreHref(`demo-${slug}`)} data-cta={`demo-${slug}`} className="rm-btn-primary inline-flex min-h-12 items-center justify-center rounded-full px-6 font-extrabold">
           Get Rise Mission

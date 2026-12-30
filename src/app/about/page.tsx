@@ -32,6 +32,14 @@ export default function About() {
         <li>Dates are real: &quot;Updated&quot; appears only when the content actually changed.</li>
       </ul>
 
+      <h2>Press and product information</h2>
+      <p>
+        Find <Link href="/gallery">screenshots and demo videos</Link>, the{" "}
+        <Link href="/whats-new">release history</Link> and our{" "}
+        <Link href="/licenses">icon licenses and credits</Link>. For details on Pro purchases and subscriptions,
+        read the <Link href="/terms">terms of use</Link>.
+      </p>
+
       <h2>Contact</h2>
       <p>
         Questions, corrections or press: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. For help with the app,

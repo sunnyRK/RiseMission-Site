@@ -6,6 +6,7 @@ import { AppStoreButton } from "@/components/site/app-store-button";
 import { Faq } from "@/components/site/faq";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { getPage } from "@/lib/links";
 import { PRODUCT_FAQ } from "@/lib/faq";
 import { faqPageLd, mobileApplicationLd, staticPageMetadata, V16_OG_IMAGE } from "@/lib/seo";
 import {
@@ -32,12 +33,12 @@ import "@/app/content.css";
 
 /**
  * Release notes. Facts come from site.ts (checked against the app repo, branch
- * v1.6); dates from the App Store version history. Update RELEASES in site.ts
+ * v1.7); dates from the App Store version history. Update RELEASES in site.ts
  * on every release and this page, llms.txt and the schema follow.
  */
 
 const PATH = "/whats-new";
-const UPDATED = "2026-11-17";
+const UPDATED = getPage(PATH).lastModified;
 
 export const metadata = staticPageMetadata("/whats-new", { ogImage: V16_OG_IMAGE.url, ogImageSize: { width: V16_OG_IMAGE.width, height: V16_OG_IMAGE.height } });
 
@@ -55,7 +56,7 @@ export default function WhatsNewPage() {
       <JsonLd
         data={[
           mobileApplicationLd(
-            `Rise Mission ${LIVE_VERSION} for iPhone adds levels and XP, the 7-Day Rise Challenge, a morning routine, an optional bedtime nudge and ${ACHIEVEMENT_COUNT} achievements to an alarm you stop by finishing a wake-up challenge. Requires ${MIN_IOS}. Free to download; Rise Mission Pro unlocks the app.`,
+            `${live.summary} Requires ${MIN_IOS} or later. ${PRICING_COPY.short}.`,
             { releaseNotesUrl: PATH },
           ),
           faqPageLd(PRODUCT_FAQ),
@@ -81,6 +82,7 @@ export default function WhatsNewPage() {
             </p>
             <h1 className="t-h1 mt-3">What&apos;s new in Rise Mission {LIVE_VERSION}</h1>
             <p className="t-lead mt-4">{live.summary}</p>
+            <ul className="mt-4 list-disc space-y-1 pl-5">{live.items.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
       </section>
@@ -88,14 +90,13 @@ export default function WhatsNewPage() {
       <div className="container-rm">
         <div className="prose-rm mx-auto max-w-3xl">
           <Answer>
-            <strong>Rise Mission {LIVE_VERSION} turns every wake-up into progress you can see.</strong> Each completed
-            challenge earns XP toward six ranks, new users get the {RISE_CHALLENGE.name}, and a short morning routine and
-            an optional bedtime nudge bracket the alarm. Home, Challenges, Focus, Settings, Stats and History are
-            redesigned. The {CHALLENGES.length} wake-up challenges are unchanged.
+            <strong>All {CHALLENGES.length} wake-up challenges are still available in Rise Mission {LIVE_VERSION}.</strong>{" "}
+            Version 1.6 introduced the six ranks, the {RISE_CHALLENGE.name} and the morning routine.
+            Below you can see how to earn XP, protect a streak and set up a bedtime reminder.
           </Answer>
         </div>
 
-        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={`New in ${LIVE_VERSION}`}>
+        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Features introduced in version 1.6">
           {V16_FEATURES.map((f) => (
             <li key={f.id} id={f.id} className="flex scroll-mt-24 gap-4 rounded-2xl border border-line bg-card p-5">
               <Icon3d name={f.icon3d} size={48} />
@@ -197,7 +198,7 @@ export default function WhatsNewPage() {
 
           <H2>Which achievements are there?</H2>
           <p>
-            {ACHIEVEMENT_COUNT} in total, {NEW_ACHIEVEMENT_COUNT} of them new in {LIVE_VERSION}, shown in a new badge
+            {ACHIEVEMENT_COUNT} in total, {NEW_ACHIEVEMENT_COUNT} of them added in 1.6, shown in the badge
             showcase. Each is worked out from your real wake-up history.
           </p>
           <table>
@@ -224,7 +225,7 @@ export default function WhatsNewPage() {
             </tbody>
           </table>
 
-          <H2>What changed in Focus, sounds and the rest of the app?</H2>
+          <H2>What did version 1.6 change in Focus and sounds?</H2>
           <ul>
             <li>
               <strong>Focus tab.</strong> A big dial you drag to set the time, presets (

@@ -1,5 +1,5 @@
 import { BLOG_POSTS, BLOG_TOPICS } from "./blog";
-import { CHALLENGE_GUIDES, CHALLENGES, type Icon3D } from "./site";
+import { CHALLENGE_GUIDES, CHALLENGES, LIVE_VERSION, type Icon3D } from "./site";
 import { liveTools, toolPath } from "./tools";
 
 /**
@@ -23,11 +23,11 @@ export type NavMenu = {
 
 /** Hand-picked entry points (not "latest": every post launched the same day). */
 const START_HERE = ["best-alarm-apps-for-heavy-sleepers", "how-to-wake-up-as-a-heavy-sleeper", "iphone-alarm-not-going-off"];
-/** The newest guides (Nov 2026), surfaced in the Learn menu. */
+/** The newest guides, surfaced in the Learn menu. */
 const NEW_GUIDES: { slug: string; icon3d: Icon3D }[] = [
-  { slug: "how-to-set-an-alarm-on-iphone", icon3d: "3d-clock" },
+  { slug: "alarm-clock-app-for-shift-workers", icon3d: "3d-calendar" },
+  { slug: "sleep-cycle-alternatives", icon3d: "3d-moon" },
   { slug: "iphone-alarm-apps-alarmkit", icon3d: "3d-phone" },
-  { slug: "sunrise-alarm-clock-vs-alarm-app", icon3d: "3d-sun" },
 ];
 
 const CHALLENGE_ICON: Record<string, NavIcon> = {
@@ -75,9 +75,9 @@ export function navMenus(): NavMenu[] {
     {
       label: "App",
       featured: {
-        title: "Rise Mission 1.6",
+        title: `Rise Mission ${LIVE_VERSION}`,
         links: [
-          { href: "/whats-new", label: "What's new in 1.6", desc: "Levels, a 7-day challenge and a morning routine", icon3d: "3d-gift" },
+          { href: "/whats-new", label: `What's new in ${LIVE_VERSION}`, desc: "Release notes and earlier versions", icon3d: "3d-gift" },
           { href: "/#how-it-works", label: "How it works", desc: "Pick a challenge, then prove you're awake", icon3d: "3d-bell" },
           { href: "/#challenges", label: "All 10 challenges", desc: "Body and brain missions that stop the alarm", icon3d: "3d-target" },
         ],

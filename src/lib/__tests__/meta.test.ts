@@ -16,7 +16,7 @@ import {
   demoVideoLd,
   reelVideoLd,
 } from "../seo";
-import { ENTITY_DESCRIPTION, LIVE_VERSION } from "../site";
+import { ENTITY_DESCRIPTION, LIVE_VERSION, RELEASES, CONTACT_EMAIL } from "../site";
 import { wordCount } from "../faq";
 
 const SUFFIX = " | Rise Mission";
@@ -135,6 +135,16 @@ describe("answer-engine copy", () => {
       const n = wordCount(t.answer);
       expect(n, t.slug).toBeGreaterThanOrEqual(40);
       expect(n, t.slug).toBeLessThanOrEqual(60);
+    }
+  });
+  it("publishes current release and support details in the app and assistant references", () => {
+    const live = RELEASES[0];
+    expect(mobileApplicationLd(ENTITY_DESCRIPTION).dateModified).toBe(live.date);
+    expect(organizationLd().contactPoint.email).toBe(CONTACT_EMAIL);
+    expect(llmsFullTxt()).toContain(`## What's new in ${LIVE_VERSION}\n${live.summary}`);
+    for (const body of [llmsTxt(), llmsFullTxt()]) {
+      expect(body).toContain(CONTACT_EMAIL);
+      for (const post of BLOG_POSTS) expect(body).toContain(`https://risemission.app/blog/${post.slug}`);
     }
   });
   it("llms.txt and llms-full.txt follow the honesty rules", () => {

@@ -1,5 +1,5 @@
 import { BLOG_POSTS, BLOG_TOPICS, postPath, relatedPosts, topicsForPost, type BlogPost } from "./blog";
-import { ACHIEVEMENT_COUNT, LIVE_VERSION } from "./site";
+import { LIVE_VERSION, RELEASES } from "./site";
 import { TOOLS, toolPath } from "./tools";
 
 /**
@@ -52,7 +52,7 @@ export const PAGES: PageEntry[] = [
       "The iPhone alarm clock app for heavy sleepers: stop it with a wake-up challenge like push-ups, a walk, a QR scan or math. Rings on Silent. iOS 26+.",
     label: "Rise Mission alarm clock app",
     kind: "home",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 1,
   },
   {
@@ -72,7 +72,7 @@ export const PAGES: PageEntry[] = [
       "Practical, research-backed guides to waking up on time: heavy sleepers, the snooze habit, early rising and morning routines.",
     label: "Guides",
     kind: "hub",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 0.7,
   },
   {
@@ -166,10 +166,10 @@ export const PAGES: PageEntry[] = [
   {
     path: "/whats-new",
     title: `What's New in Rise Mission ${LIVE_VERSION}`,
-    description: `Rise Mission ${LIVE_VERSION} release notes: levels and XP, the 7-Day Rise Challenge, a morning routine, a bedtime nudge, ${ACHIEVEMENT_COUNT} achievements and a new Focus tab.`,
+    description: `${RELEASES[0].summary} See the full iPhone release history.`,
     label: `What's new in ${LIVE_VERSION}`,
     kind: "product",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 0.7,
   },
   {
@@ -178,7 +178,7 @@ export const PAGES: PageEntry[] = [
     description: `Screenshots and videos of Rise Mission ${LIVE_VERSION}, the iPhone alarm that makes you prove you're awake: the ringing screen, challenges, levels, streaks and a demo.`,
     label: "Screenshots and videos",
     kind: "product",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 0.7,
   },
   {
@@ -188,7 +188,7 @@ export const PAGES: PageEntry[] = [
       "Rise Mission needs an iPhone on iOS 26 or later because it uses Apple's AlarmKit. Supported models, permissions and why there's no Android or iPad version.",
     label: "iPhone and iOS 26 requirements",
     kind: "product",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 0.6,
   },
   {
@@ -198,7 +198,7 @@ export const PAGES: PageEntry[] = [
       "Rise Mission is an independent iPhone alarm app built by Sunny Radadiya for heavy sleepers. Who builds it, why, and how we write our guides.",
     label: "About",
     kind: "doc",
-    lastModified: "2026-11-15",
+    lastModified: "2026-12-30",
     priority: 0.4,
   },
   {
@@ -208,7 +208,7 @@ export const PAGES: PageEntry[] = [
       "Get help with Rise Mission: setting up alarms and challenges, push-up counting tips, Silent mode, emergency dismiss, and how to contact us.",
     label: "Support",
     kind: "doc",
-    lastModified: "2026-11-17",
+    lastModified: "2026-12-30",
     priority: 0.3,
     utility: true,
   },
@@ -259,6 +259,8 @@ export function getPage(path: string): PageEntry {
 
 /** Every post links to exactly one tool (the most useful next step for its reader). */
 export const POST_TOOL: Record<string, string> = {
+  "sleep-cycle-alternatives": "online-alarm-clock",
+  "alarm-clock-app-for-shift-workers": "snooze-calculator",
   "how-to-wake-up-as-a-heavy-sleeper": "sleep-calculator",
   "how-to-stop-hitting-snooze": "snooze-calculator",
   "benefits-of-waking-up-early": "chronotype-quiz",

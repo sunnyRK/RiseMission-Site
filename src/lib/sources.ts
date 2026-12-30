@@ -6,6 +6,11 @@ import type { Source } from "@/components/blog/prose";
  * what the source actually supports.
  */
 export const SRC = {
+  smartAlarm: { label: "Sleep Cycle Support. What is the Smart Alarm Clock?", href: "https://support.sleepcycle.com/hc/en-us/articles/7858323091356-What-is-the-Smart-Alarm-Clock" },
+  clock: { label: "Apple Support. How to set and change alarms on your iPhone", href: "https://support.apple.com/en-us/118444" },
+  repeat: { label: "Apple iPhone User Guide. Set an alarm in Clock", href: "https://support.apple.com/guide/iphone/set-an-alarm-iph2909d3a74/26/ios/26" },
+  schedules: { label: "Apple iPhone User Guide. Set up a sleep schedule in Health", href: "https://support.apple.com/guide/iphone/set-up-a-sleep-schedule-iphaf56dceb4/26/ios/26" },
+  alarmKit: { label: "Apple Developer. Wake up to the AlarmKit API", href: "https://developer.apple.com/videos/play/wwdc2025/230/" },
   sundelin2023: {
     label: "Sundelin T. et al. Is snoozing losing? Journal of Sleep Research, 2023",
     href: "https://doi.org/10.1111/jsr.14054",

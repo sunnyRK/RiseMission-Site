@@ -29,7 +29,7 @@ export const PRODUCT_FAQ: QA[] = [
   },
   {
     q: "Does Rise Mission have alarm sounds?",
-    a: `Yes. Version ${LIVE_VERSION} has ${SOUNDS.count} sounds for the ringing screen in ${SOUNDS.styles.join(", ")} styles, and the gentle ones fade in. The system alarm on the Lock Screen still uses the standard iOS alarm sound, so the new sounds are for the in-app ringing screen.`,
+    a: `Yes. Version ${LIVE_VERSION} has ${SOUNDS.count} sounds for the ringing screen in ${SOUNDS.styles.join(", ")} styles, and the gentle ones fade in. The system alarm on the Lock Screen still uses the standard iOS alarm sound, so you will hear your chosen sound when the app opens.`,
   },
   {
     q: "How many wake-up challenges does Rise Mission have?",

@@ -12,6 +12,7 @@ import {
   BEDTIME_NUDGE,
   CHALLENGE_GUIDES,
   CHALLENGES,
+  CONTACT_EMAIL,
   ENTITY_DESCRIPTION,
   FACTS,
   FOCUS_PRESETS,
@@ -25,7 +26,6 @@ import {
   RISE_CHALLENGE,
   SITE_URL,
   SOUNDS,
-  V16_FEATURES,
   XP_RULES,
 } from "./site";
 import { liveTools, toolPath } from "./tools";
@@ -43,7 +43,7 @@ const line = (p: string, label?: string) => `- [${label ?? page(p).label}](${url
 
 const KEY_FACTS = () => [
   `Name: ${APP_NAME_FULL} (short: Rise Mission). Platform: iPhone only, ${MIN_IOS} or later. Current version: ${LIVE_VERSION}. App Store ID ${APP_STORE_ID}.`,
-  `Developer: ${AUTHOR.name}, independent iOS developer (${AUTHOR.url}).`,
+  `Developer: ${AUTHOR.name}, independent iOS developer (${AUTHOR.url}). Support: ${CONTACT_EMAIL}.`,
   `${FACTS.challengeCount} wake-up challenges: ${CHALLENGES.map((c) => c.name).join(", ")}.`,
   FACTS.ringsOnSilent,
   FACTS.systemStop,
@@ -152,10 +152,11 @@ ${mdTable(
 - Focus tab presets: ${FOCUS_PRESETS.map((p) => `${p.minutes} min (${p.label})`).join(", ")}.
 
 ## What's new in ${LIVE_VERSION}
-${V16_FEATURES.map((f) => `- ${f.title}: ${f.blurb}`).join("\n")}
+${RELEASES[0].summary}
+${RELEASES[0].items.map((item) => `- ${item}`).join("\n")}
 
-## Release history
-${RELEASES.map((r) => `### ${r.version}${r.date ? ` (${r.date})` : ""}\n${r.summary}\n${r.items.map((i) => `- ${i}`).join("\n")}`).join("\n\n")}
+## Earlier releases
+${RELEASES.slice(1).map((r) => `### ${r.version}${r.date ? ` (${r.date})` : ""}\n${r.summary}\n${r.items.map((i) => `- ${i}`).join("\n")}`).join("\n\n")}
 
 ## Alarm apps compared (App Store data, ${SNAPSHOT_DATE})
 ${SNAPSHOT_SOURCE} "Not stated" means the listing does not say.

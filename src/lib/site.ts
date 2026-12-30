@@ -4,9 +4,7 @@
  * Rule (borrowed from pagedrop's plan.ts): marketing copy, blog posts, FAQ
  * answers, JSON-LD and llms.txt must READ facts from here, never retype them.
  * If the app changes, change it here once. Every fact must be verifiable in
- * the live App Store build (v1.6, build 14; this branch merges only after
- * App Review approves it). Ground truth: the app repo, branch `v1.6`
- * (docs/APP_STORE_v1.6.md + the Swift files named next to each fact below).
+ * the live App Store build. See the app repo release notes and Swift sources.
  *
  * Deliberately NOT here: prices or introductory offers. App Store prices vary
  * by storefront and change; offers are dynamic and shown in-app only. The site
@@ -18,7 +16,7 @@ export const SITE_NAME = "Rise Mission";
 export const APP_NAME_FULL = "Alarm Clock: Rise Mission";
 export const APP_STORE_ID = "6791305078";
 export const APP_STORE_URL = `https://apps.apple.com/us/app/alarm-clock-rise-mission/id${APP_STORE_ID}`;
-export const CONTACT_EMAIL = "radadiyasunny970@gmail.com";
+export const CONTACT_EMAIL = "support@risemission.app";
 export const INSTAGRAM_URL = "https://www.instagram.com/risemissionapp/";
 export const AUTHOR = {
   name: "Sunny Radadiya",
@@ -35,7 +33,7 @@ export const ENTITY_DESCRIPTION =
   "Rise Mission is an iOS alarm app for heavy sleepers that you stop by finishing a wake-up challenge, such as push-ups counted by the camera, a walk, a QR scan or math. It runs on iPhone with iOS 26 or later, is built on Apple's AlarmKit and rings on Silent.";
 
 /** Live App Store version. Bump on every release. */
-export const LIVE_VERSION = "1.6";
+export const LIVE_VERSION = "1.7";
 export const MIN_IOS = "iOS 26";
 
 /**
@@ -91,14 +89,20 @@ export const CHALLENGES: ChallengeFact[] = [
   { slug: "push-ups", name: "Push-ups", kind: "physical", tagline: "Camera counts full reps", how: "The front camera and Apple's Vision body-pose detection count each full push-up on-device.", needs: "Camera", icon3d: "3d-dumbbell" },
   { slug: "squats", name: "Squats", kind: "physical", tagline: "Camera counts full squats", how: "Vision body-pose detection tracks hip and knee depth to count each full squat on-device.", needs: "Camera", icon3d: "3d-rocket" },
   { slug: "walk", name: "Walk", kind: "physical", tagline: "Steps counted as you go", how: "The iPhone motion coprocessor counts your steps until you reach the target.", needs: "Motion & Fitness", icon3d: "3d-location" },
-  { slug: "shake", name: "Shake", kind: "physical", tagline: "Shake the phone awake", how: "The accelerometer counts hard shakes; no permission needed.", needs: "Nothing", icon3d: "3d-phone" },
+  { slug: "shake", name: "Shake", kind: "physical", tagline: "Shake the phone awake", how: "The accelerometer counts distinct shakes without a Motion & Fitness prompt.", needs: "Nothing", icon3d: "3d-phone" },
   { slug: "object-find", name: "Object Find", kind: "physical", tagline: "Find & snap a real object", how: "Get up and point the camera at a requested everyday object; on-device recognition confirms it.", needs: "Camera", icon3d: "3d-magnifier" },
-  { slug: "qr-code", name: "QR code", kind: "physical", tagline: "Walk & scan your code", how: "Print or place your personal QR code in another room; the alarm stops only when you scan it.", needs: "Camera", icon3d: "3d-camera" },
-  { slug: "voice", name: "Voice", kind: "mental", tagline: "Say a morning affirmation", how: "Say the on-screen affirmation out loud; on-device speech recognition checks it.", needs: "Microphone", icon3d: "3d-mic" },
+  { slug: "qr-code", name: "QR code", kind: "physical", tagline: "Walk & scan your code", how: "Print or place your personal QR code in another room; scan it with the camera to complete the challenge.", needs: "Camera", icon3d: "3d-camera" },
+  { slug: "voice", name: "Voice", kind: "mental", tagline: "Say a morning affirmation", how: "Say the on-screen affirmation out loud; on-device speech recognition checks it.", needs: "Microphone and Speech Recognition", icon3d: "3d-mic" },
   { slug: "math", name: "Math", kind: "mental", tagline: "Solve to dismiss", how: "Solve arithmetic problems at your chosen difficulty.", needs: "Nothing", icon3d: "3d-calculator" },
   { slug: "typing", name: "Typing", kind: "mental", tagline: "Type a phrase exactly", how: "Type the shown phrase exactly, which takes focus a half-asleep brain doesn't have.", needs: "Nothing", icon3d: "3d-pencil" },
   { slug: "memory", name: "Memory", kind: "mental", tagline: "Memorize, then tap in order", how: "Numbered tiles flash on a 3×3 grid, then hide; tap them back in order.", needs: "Nothing", icon3d: "3d-puzzle" },
 ];
+
+// ChallengeKind.target(for:custom:) in Models/ChallengeTypes.swift, before Snooze Tax.
+export const CHALLENGE_TARGETS = {
+  shake: "10 shakes on Easy, 15 on Normal and 25 on Hard",
+  memory: "2 rounds on Easy, 3 on Normal and 4 on Hard",
+} as const;
 
 /** Challenge → its dedicated guide (internal linking). */
 export const CHALLENGE_GUIDES: Record<string, string> = {
@@ -285,9 +289,19 @@ export type Release = {
  * Release history, newest first. 1.0 to 1.5 dates and contents come from the
  * App Store version history (checked 2026-11-17). Rewritten in plain words:
  * no prices, no offers, and no historic "no subscription" lines that are no
- * longer true. Set the 1.6 date to the App Store release day when it goes live.
+ * longer true. Version 1.7 verified against the US listing on 2026-12-30.
  */
 export const RELEASES: Release[] = [
+  {
+    version: "1.7",
+    date: "2026-11-23",
+    summary: "Rise Mission 1.7 reduces automatic reminders and makes the Pro purchase options easier to understand.",
+    items: [
+      "Fewer notifications and changes to when reminders arrive",
+      "Clearer wording on the screen that explains Rise Mission Pro",
+      "Bug fixes and reliability improvements",
+    ],
+  },
   {
     version: "1.6",
     date: "2026-11-18",

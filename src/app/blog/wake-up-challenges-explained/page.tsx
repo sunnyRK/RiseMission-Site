@@ -3,7 +3,8 @@ import { BlogLayout } from "@/components/blog/blog-layout";
 import { Answer, Callout, H2, H3, KeyTakeaways, Limits, Sources } from "@/components/blog/prose";
 import { getPost } from "@/lib/blog";
 import { pageMetadata, type QA } from "@/lib/seo";
-import { CHALLENGES, FACTS } from "@/lib/site";
+import { TryIt } from "@/components/site/home/try-it";
+import { CHALLENGES, CHALLENGE_TARGETS, FACTS } from "@/lib/site";
 import { SRC } from "@/lib/sources";
 
 const post = getPost("wake-up-challenges-explained");
@@ -31,6 +32,14 @@ const EXTRA = {
 
 const FAQ: QA[] = [
   {
+    q: "How does a shake alarm work on iPhone?",
+    a: `Rise Mission counts distinct movements with the accelerometer. The starting goals are ${CHALLENGE_TARGETS.shake}. You can finish Shake while sitting in bed. Pick Walk if you want a reason to cross the room.`,
+  },
+  {
+    q: "Can I use a puzzle alarm without math?",
+    a: `Yes. In Rise Mission, Memory flashes numbers on a 3×3 grid. Tap the hidden tiles in ascending order. The starting goals are ${CHALLENGE_TARGETS.memory}. You can also choose Memory as a backup for a camera challenge.`,
+  },
+  {
     q: "What is a wake-up challenge or alarm mission?",
     a: "It's a task an alarm makes you complete before it stops ringing: solving math problems, typing a phrase, walking a number of steps, doing push-ups in front of the camera, or scanning a code in another room. The point is that switching it off needs more than a half-asleep tap.",
   },
@@ -55,9 +64,9 @@ export default function Page() {
   return (
     <BlogLayout post={post} faq={FAQ}>
       <Answer>
-        <strong>A wake-up challenge is a task your alarm makes you finish before it stops ringing.</strong> Instead of
-        one tap, you solve math, walk, scan a code in another room or do push-ups. It works because the groggy first
-        minutes after waking can handle a tap but struggle with a real task, so by the time you finish, you&apos;re up.
+        <strong>A wake-up challenge gives you a task to complete when your alarm rings.</strong> Scan a code across
+        the room if you want to get moving, or try a memory puzzle if you share a room. On iPhone, you can still use
+        the system Stop button, which skips challenge credit in Rise Mission.
       </Answer>
 
       <KeyTakeaways
@@ -116,6 +125,25 @@ export default function Page() {
           ))}
         </tbody>
       </table>
+
+      <H2>Shake or Memory? Try both without a camera</H2>
+      <p>
+        Shake uses your iPhone’s accelerometer. Let your hand settle between movements so the counter can register
+        the next shake. Start with {CHALLENGE_TARGETS.shake}. Memory shows a numbered grid and asks you to tap
+        the tiles in order after the numbers disappear. It starts at {CHALLENGE_TARGETS.memory}.
+      </p>
+      <p>
+        Try the short web demos below. If you can complete Shake with your head on the pillow, move the phone to a
+        shelf across the room. For a screen-only puzzle without speaking, choose Memory.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        {CHALLENGES.filter((c) => c.slug === "shake" || c.slug === "memory").map((c) => (
+          <div key={c.slug} className="flex items-center gap-3 rounded-2xl bg-paper-2 p-3">
+            <strong>{c.name}</strong>
+            <TryIt slug={c.slug} name={c.name} color="#2347B5" />
+          </div>
+        ))}
+      </div>
 
       <H2>Why a task beats a single tap</H2>
       <p>
@@ -177,8 +205,8 @@ export default function Page() {
       </p>
       <H3>Brain challenges work anywhere</H3>
       <p>
-        Brain challenges need no space, no light and no camera. They&apos;re quiet, which matters if someone sleeps next
-        to you, and they work in a hotel room or on a dark winter morning. Their weakness is that you can do them lying
+        Math, Memory and Typing need no floor space, room light or camera. You can finish all three without
+        speaking. Voice needs you to say a phrase out loud, and the alarm itself can still disturb a roommate. Their weakness is that you can do them lying
         down. A brain challenge with the phone on the bedside table is much easier to finish and fall back asleep than
         one with the phone across the room. The{" "}
         <Link href="/blog/math-alarm-clock">math alarm clock guide</Link> covers how to pick a difficulty that actually

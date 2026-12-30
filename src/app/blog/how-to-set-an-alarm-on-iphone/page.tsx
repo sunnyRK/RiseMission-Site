@@ -139,6 +139,12 @@ export default function Page() {
         include tomorrow. That catches most missed alarms before they happen.
       </Callout>
 
+      <p>
+        If your days change each week, try these{" "}
+        <Link href="/blog/alarm-clock-app-for-shift-workers">alarm setups for rotating shifts</Link>.
+        The examples cover early starts, overnight shifts and one-off swaps.
+      </p>
+
       <H2>How to set an alarm with Siri</H2>
       <p>
         Apple says you can ask Siri to set an alarm for you (<a href={EXTRA.appleAlarms.href}>Apple Support</a>). Say

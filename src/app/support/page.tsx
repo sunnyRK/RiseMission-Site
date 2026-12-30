@@ -43,14 +43,14 @@ export default function Support() {
       <h3>How does the Voice challenge work?</h3>
       <p>
         Say the on-screen affirmation out loud; your iPhone recognizes it on-device. The audio is never recorded, saved, or
-        uploaded. It needs microphone access, and there&apos;s always a streak-safe backup if you can&apos;t speak.
+        uploaded. It needs Microphone and Speech Recognition access, and there&apos;s always a streak-safe backup if you can&apos;t speak.
       </p>
       <h3>How do I earn XP and level up?</h3>
       <p>
         Finish a real wake-up challenge: that day earns {XP_RULES.base} XP, plus {XP_RULES.onTimeBonus} with no snooze
         within {XP_RULES.onTimeMinutes} minutes, plus {XP_RULES.routineBonus} when you complete the morning routine, times
         your streak multiplier. Only one award per day, and test alarms never count. See{" "}
-        <Link href="/whats-new">what&apos;s new in 1.6</Link> for the ranks.
+        <Link href="/whats-new">the levels guide</Link> for the ranks.
       </p>
       <h3>My {RISE_CHALLENGE.name} ended. Can I restart it?</h3>
       <p>
@@ -70,13 +70,13 @@ export default function Support() {
       <h3>How do I restore or manage my purchase?</h3>
       <p>
         Use Restore Purchases in the app&apos;s settings. To change or cancel a subscription, open Settings on your
-        iPhone, tap your name, then Subscriptions.
+        iPhone, tap your name, then Subscriptions. See the <Link href="/terms">purchase and renewal terms</Link> for details.
       </p>
 
       <h2>Contact</h2>
       <p>
         Found a bug or need help? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Replies usually within a
-        couple of days.
+        couple of days. For design credits, see <Link href="/licenses">licenses and credits</Link>.
       </p>
     </DocPage>
   );

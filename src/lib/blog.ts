@@ -33,6 +33,26 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "sleep-cycle-alternatives",
+    title: "Sleep Cycle Alternatives for iPhone: Which Alarm App Fits Your Morning?",
+    metaTitle: "Sleep Cycle Alternatives: iPhone Alarm Apps",
+    description: "Keep a smart wake-up window, switch to a fixed time, or put a QR code by the kettle? Compare the choices using one 7 AM morning.",
+    metaDescription: "Compare Sleep Cycle with Apple Clock, Health, Alarmy and Rise Mission. Choose an iPhone alarm app for a fixed time, a schedule or a wake-up challenge.",
+    eyebrow: "Alarm app alternatives",
+    date: "2026-12-30",
+    readMinutes: 8,
+  },
+  {
+    slug: "alarm-clock-app-for-shift-workers",
+    title: "How to Set Up an Alarm Clock App for Rotating Shifts on iPhone",
+    metaTitle: "Alarm Clock App for Shift Workers on iPhone",
+    description: "Turn a changing rota into a reliable alarm list. Work through a 6 AM start, a night shift and a last-minute swap without waking on your day off.",
+    metaDescription: "Set up an iPhone alarm clock app for rotating shifts. See sample wake times, labels, repeat days and backup checks for early, late and overnight shifts.",
+    eyebrow: "Shift work",
+    date: "2026-12-30",
+    readMinutes: 8,
+  },
+  {
     slug: "how-to-wake-up-as-a-heavy-sleeper",
     title: "How to Wake Up When You're a Heavy Sleeper (What Actually Works)",
     metaTitle: "How to Wake Up as a Heavy Sleeper",
@@ -125,6 +145,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription: "What alarm missions are, why a task beats a tap when you're groggy, body vs brain challenges, which suits your sleep, and the safety rules every one needs.",
     eyebrow: "Wake-up challenges",
     date: "2026-11-15",
+    updated: "2026-12-30",
     readMinutes: 9,
   },
   {
@@ -370,7 +391,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       "Waking up early isn't magic, but a consistent, earlier morning gives you light, quiet time and room to exercise. Here's how to do it without wrecking your sleep.",
     answer:
       "Waking up early helps most when it makes your schedule consistent and gives you morning light, quiet time or room to exercise. It does not suit everyone: night owls who cut sleep to rise early tend to lose more than they gain. These guides cover the evidence, a plan that shifts your wake time in 15-minute steps, and lasting routines.",
-    posts: ["morning-routine-that-sticks", "benefits-of-waking-up-early", "how-to-stop-hitting-snooze", "how-to-wake-up-at-5am", "alarm-app-for-adhd"],
+    posts: ["alarm-clock-app-for-shift-workers", "morning-routine-that-sticks", "benefits-of-waking-up-early", "how-to-stop-hitting-snooze", "how-to-wake-up-at-5am", "alarm-app-for-adhd"],
   },
   {
     slug: "sleep-science",
@@ -383,7 +404,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       "Why mornings feel the way they do: grogginess, deep sleep, body clocks and alarms. Every claim links to its source, and every guide says where the evidence runs out.",
     answer:
       "Mornings feel hard because of sleep inertia, the groggy spell after waking that can last from a few minutes to over an hour. It is worse after short sleep and when an alarm wakes you from deep sleep. These guides explain sleep inertia, sleep cycles and body clocks, cite every claim, and say where the evidence runs out.",
-    posts: ["sleep-inertia", "why-do-i-sleep-through-my-alarm", "alarm-app-for-adhd"],
+    posts: ["sleep-cycle-alternatives", "sleep-inertia", "why-do-i-sleep-through-my-alarm", "alarm-app-for-adhd"],
   },
   {
     slug: "wake-up-challenges",
@@ -409,7 +430,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       "Every fix here is checked against Apple's support documentation, with the exact setting names, and we say plainly when Apple doesn't document something.",
     answer:
       "Most iPhone alarm problems come down to a few settings: an alarm sound set to None, the ringer-linked volume slider, Attention Aware Features, headphones, or a sleep schedule alarm with its own volume. The iPhone Clock alarm does ring on Silent and in Focus. These guides walk through each fix using Apple's own support pages.",
-    posts: ["how-to-set-an-alarm-on-iphone", "iphone-alarm-not-going-off", "loudest-alarm-sound-iphone", "iphone-alarm-volume-low", "does-iphone-alarm-ring-on-silent", "iphone-alarm-apps-alarmkit"],
+    posts: ["alarm-clock-app-for-shift-workers", "how-to-set-an-alarm-on-iphone", "iphone-alarm-not-going-off", "loudest-alarm-sound-iphone", "iphone-alarm-volume-low", "does-iphone-alarm-ring-on-silent", "iphone-alarm-apps-alarmkit"],
   },
   {
     slug: "alarm-apps",
@@ -422,7 +443,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       "We make Rise Mission, so we hold these comparisons to a simple rule: every fact comes from each app's own App Store listing, dated, and every app is described by what it's genuinely good at.",
     answer:
       "The best alarm app depends on why you oversleep. Mission alarms such as Alarmy, Erly and Rise Mission make you complete a task before the alarm stops, while sleep-tracking apps try to wake you in light sleep. We make Rise Mission, so every comparison here uses each app's own App Store listing, dated, and says where other apps are stronger.",
-    posts: ["best-alarm-apps-for-heavy-sleepers", "alarmy-alternatives", "rise-mission-vs-alarmy", "rise-mission-vs-erly", "iphone-alarm-not-going-off", "alarm-app-for-adhd"],
+    posts: ["sleep-cycle-alternatives", "best-alarm-apps-for-heavy-sleepers", "alarmy-alternatives", "rise-mission-vs-alarmy", "rise-mission-vs-erly", "iphone-alarm-not-going-off", "alarm-app-for-adhd"],
   },
 ];
 
